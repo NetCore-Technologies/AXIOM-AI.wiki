@@ -1,12 +1,13 @@
-## AXIOM
+# AXIOM
 
-### START
-- [[Home]]
+[[Home]]
+
+## Getting Started
 - [[Getting Started]]
 - [[Installation]]
-- [[First Boot & Administrator Setup]]
+- [[First Boot & Admin Setup]]
 
-### CONTROL CENTER
+## Platform
 - [[Control Center]]
 - [[Models]]
 - [[Datasets]]
@@ -14,20 +15,24 @@
 - [[Evaluation]]
 - [[Runtime]]
 - [[MCP]]
-- [[Diagnostics]]
-- [[Logs & Telemetry]]
 
-### ENGINEERING
+## Engineering
 - [[CLI]]
 - [[Configuration]]
 - [[Architecture]]
+- [[Diagnostics]]
+- [[Logs & Telemetry]]
 - [[Development]]
 - [[Testing]]
-- [[Troubleshooting]]
 
-### PROJECT
-- [[Security]]
-- [[Contributing]]
-- [[Releases]]
+## Roadmap
 - [[Roadmap]]
+
+## Operations
+- [[Security]]
+- [[Troubleshooting]]
+- [[Releases]]
 - [[FAQ]]
+
+## Community
+- [[Contributing]]

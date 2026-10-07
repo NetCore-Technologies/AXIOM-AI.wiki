@@ -1,33 +1,92 @@
-# CLI
+# AXIOM CLI
 
-AXIOM exposes a command-line interface through:
+The AXIOM CLI provides command-line access to AXIOM AI engineering workflows.
 
-```text
-axiom
-```
+## Core
 
-The project currently exposes the console entry point through:
+    axiom version
+    axiom init <name>
+    axiom doctor
+    axiom info
+    axiom status
 
-```text
-axiom.cli.main:app
-```
+## Models
 
-## Project initialization
+    axiom model list
+    axiom model add <model>
+    axiom model inspect <path>
+    axiom model search <query>
 
-```bash
-axiom init my-first-ai
-```
+## Datasets
 
-## Training planning
+    axiom dataset inspect <path>
+    axiom dataset clean <path>
+    axiom dataset validate <path>
+    axiom dataset stats <path>
 
-```bash
-axiom train plan
-```
+## Project
 
-## Help
+    axiom project info
+    axiom project validate
 
-```bash
-axiom --help
-```
+## Configuration
 
-Use the installed version's help output for the authoritative command and option list.
+    axiom config show
+    axiom config validate
+
+## Training
+
+    axiom train
+
+## Evaluation
+
+    axiom evaluate
+
+## Runtime
+
+    axiom serve
+
+## Integrations
+
+    axiom integration list
+    axiom integration add
+
+## Hugging Face
+
+    axiom hf login
+    axiom hf status
+    axiom hf logout
+
+## SuperCompress
+
+    axiom supercompress status
+    axiom supercompress compress <context-file>
+
+## MCP
+
+    axiom mcp
+
+## Added in Beta.4
+
+- axiom doctor
+- axiom info
+- axiom status
+- axiom model inspect
+- axiom model search
+- axiom dataset validate
+- axiom dataset stats
+- axiom project info
+- axiom project validate
+- axiom config show
+- axiom config validate
+
+## Planned
+
+- Training execution commands
+- Evaluation commands
+- Model benchmarking
+- Runtime serving controls
+- Telemetry inspection
+- Experiment management
+- Deployment automation
+- Plugin management
