@@ -119,3 +119,12 @@
 - [ ] Enterprise AI deployment
 - [ ] AXIOM plugin marketplace
 - [ ] Hardware-aware automated optimization
+
+# AXIOM Roadmap
+
+## v0.2.0-beta.7
+
+- macOS CLI artifacts for arm64 and x64 (DMG, tarball, checksums).
+- Optimizer and quantization Control Center updates.
+- E2E validation and release workflow improvements.
+- Continue tracking unresolved CodeQL path findings until verified closed.
