@@ -3,35 +3,28 @@
 ## Development loop
 
 ```text
-CHANGE
-  ↓
-CHECK
-  ↓
-BUILD
-  ↓
-TEST
-  ↓
-REVIEW
-  ↓
-COMMIT
+change → check → test → build → review → commit
 ```
 
-## Repository checks
-
-Before committing:
+## Python checks
 
 ```bash
+.venv/bin/python -m pytest -q
+python3 -m compileall -q axiom tests
 git diff --check
 ```
 
-Use the current package scripts for linting, type checking and UI builds.
+## Website checks
 
-## Release engineering
-
-Release automation lives under:
-
-```text
-.github/workflows/release-assets.yml
+```bash
+npm ci
+npm run lint
+npm run build
+npm run e2e
 ```
 
-Release tags drive the cross-platform packaging workflow.
+## Release helpers
+
+Release automation lives under `.github/workflows/`. Keep the version in
+`pyproject.toml` aligned with `axiom/version.py`, verify the exact workflow
+SHA, and check published checksums before describing an artifact as released.

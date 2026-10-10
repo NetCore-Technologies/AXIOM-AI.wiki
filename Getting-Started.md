@@ -1,58 +1,56 @@
 # Getting Started
 
-This is the fastest route from a fresh AXIOM checkout to the Control Center.
+The fastest path is to install the CLI and ask AXIOM what to do next.
 
-## 1. Clone AXIOM
+## 1. Install
+
+Use the [published installer](https://github.com/NetCore-Technologies/AXIOM-AI/wiki/Installation)
+or install from source:
 
 ```bash
 git clone https://github.com/NetCore-Technologies/AXIOM-AI.git
 cd AXIOM-AI
-```
-
-## 2. Create a Python environment
-
-Linux/macOS:
-
-```bash
 python -m venv .venv
 source .venv/bin/activate
-```
-
-Windows PowerShell:
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-## 3. Install AXIOM
-
-```bash
 pip install -e .
 ```
 
-## 4. Build the UI
+## 2. Check the command path
 
 ```bash
-npm install
-npm run build
+axiom version
+axiom --help
+axiom guide
+axiom summary
 ```
 
-## 5. Initialize a project
+## 3. Inspect a project
 
 ```bash
 axiom init my-first-ai
+cd my-first-ai
+axiom project validate
+axiom config validate
+axiom system info
 ```
 
-This creates the AXIOM project configuration, including `axiom.yaml`.
+## 4. Inspect the work
 
-## 6. Explore
+```bash
+axiom model inspect ./models/my-model
+axiom dataset validate ./data/train.jsonl
+axiom dataset stats ./data/train.jsonl
+axiom train plan 7 --method qlora
+```
 
-Continue with:
+## 5. Start the local daemon
 
-- [[First Boot & Administrator Setup]]
-- [[Control Center]]
-- [[CLI]]
-- [[Architecture]]
+```bash
+axiom daemon --host 127.0.0.1 --port 0
+```
 
-> AXIOM is in active beta development. Prefer `axiom --help` and the current repository files when a command differs between releases.
+The operating system chooses the port. AXIOM prints the loopback URL and keeps
+the daemon attached to the terminal until `Ctrl-C`.
+
+The landing page is static; it is not required for CLI use. There is no first-
+boot account or browser control center.

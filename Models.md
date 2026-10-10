@@ -1,16 +1,22 @@
 # Models
 
-The Models workspace organizes model-related engineering.
+AXIOM keeps model inspection local and explicit.
 
-## Responsibilities
+```bash
+axiom model list
+axiom model add my-model local safetensors
+axiom model inspect ./models/my-model
+axiom model search llama --path models
+```
 
-- Inspect model metadata
-- Track local model assets
-- Prepare runtime workflows
-- Keep model state visible
+For published Hugging Face metadata:
 
-## Local-first model workflow
+```bash
+axiom model info org/model
+axiom model analyze org/model
+axiom model pull org/model
+```
 
-AXIOM is designed to keep important model workflows close to the operator.
-
-Model requirements vary by model size, architecture, quantization and available hardware.
+Local inspection does not download weights. Metadata and pull commands require
+network access, and private or gated repositories require an appropriate
+Hugging Face login.

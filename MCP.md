@@ -1,32 +1,14 @@
 # MCP
 
-The MCP workspace is the engineering inspection surface for Model Context Protocol integration.
+AXIOM includes a local stdio MCP server for model, dataset, hardware, and
+planning context.
 
-## Inspect
+Start it from an MCP client configuration with:
 
-- Servers
-- Tools
-- Resources
-- Prompts
-- Requests
-- Schemas
-- Test execution
-- Health
-
-## Workflow
-
-```text
-SERVER
-  ↓
-DISCOVER
-  ↓
-INSPECT
-  ↓
-TEST
-  ↓
-OBSERVE
-  ↓
-DIAGNOSE
+```bash
+axiom mcp serve
 ```
 
-Never commit tokens, passwords or other secrets to MCP configuration.
+The MCP process is separate from the HTTP daemon. Keep tokens, passwords, and
+other secrets out of MCP configuration and report only the tools your client
+actually exposes.

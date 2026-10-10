@@ -1,31 +1,21 @@
 # Datasets
 
-Datasets provides a deliberate workflow for preparing training data.
-
-## Typical workflow
+AXIOM's current dataset path is small, local, and JSONL-focused.
 
 ```text
-SOURCE
-  ↓
-VALIDATE
-  ↓
-INVALID RECORDS
-  ↓
-DUPLICATES
-  ↓
-CLEAN
-  ↓
-TRAINING DATA
+inspect → validate → stats → clean
 ```
 
-## JSONL
+Commands:
 
-AXIOM development datasets may use JSONL records containing instruction/output data.
-
-Example:
-
-```json
-{"instruction":"Example task","output":"Example answer"}
+```bash
+axiom dataset inspect ./data/train.jsonl
+axiom dataset validate ./data/train.jsonl
+axiom dataset stats ./data/train.jsonl
+axiom dataset clean ./data/train.jsonl ./data/train.cleaned.jsonl
 ```
 
-Review data quality before sending it into a training pipeline.
+Validation checks JSON object structure and duplicates. Statistics report
+record, field, and rough token counts. Cleaning writes a new file and leaves
+the source unchanged. None of these commands proves semantic quality or
+training readiness.

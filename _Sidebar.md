@@ -2,37 +2,36 @@
 
 [[Home]]
 
-## Getting Started
+## Getting started
+
 - [[Getting Started]]
 - [[Installation]]
-- [[First Boot & Admin Setup]]
+- [[CLI]]
+- [[Runtime]]
 
-## Platform
-- [[Control Center]]
+## Workflows
+
 - [[Models]]
 - [[Datasets]]
 - [[Training]]
-- [[Evaluation]]
-- [[Runtime]]
+- [[Diagnostics]]
 - [[MCP]]
 
 ## Engineering
-- [[CLI]]
-- [[Configuration]]
+
 - [[Architecture]]
-- [[Diagnostics]]
-- [[Logs & Telemetry]]
+- [[Configuration]]
 - [[Development]]
 - [[Testing]]
 
-## Roadmap
-- [[Roadmap]]
-
 ## Operations
+
 - [[Security]]
 - [[Troubleshooting]]
 - [[Releases]]
+- [[Roadmap]]
 - [[FAQ]]
 
 ## Community
+
 - [[Contributing]]

@@ -1,31 +1,27 @@
 # Contributing
 
-Contributions help AXIOM improve.
+Contributions should keep AXIOM useful, local, and understandable from the
+terminal.
 
 ## Before changing code
 
 Review:
 
 - `README.md`
-- `docs/CONTRIBUTING.md`
-- Existing tests
-- Relevant module documentation
+- `CONTRIBUTING.md`
+- Relevant tests and package scripts
+- The wiki page for the affected workflow
 
 ## Engineering principles
 
-- Keep changes focused
-- Prefer observable behaviour
-- Preserve interfaces unless a change is intentional
-- Add regression coverage when appropriate
-- Keep documentation synchronized with implementation
+- Keep changes focused and observable.
+- Preserve interfaces unless a change is intentional.
+- Add regression coverage for behaviour changes.
+- Keep claims bounded by what the code actually measures.
+- Update documentation when a command, route, or release contract changes.
 
 ## Pull requests
 
-Describe:
-
-- What changed
-- Why it changed
-- How it was tested
-- Known limitations
-
-Use the repository contribution guide for the current project-specific process.
+Describe what changed, why it changed, how it was tested, and any known
+limitations. Keep the terminal-first scope intact; the retired browser control
+center is not a target for new work.

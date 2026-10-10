@@ -1,8 +1,6 @@
 # Configuration
 
-AXIOM projects use declarative configuration.
-
-## Project configuration
+AXIOM projects use readable local configuration.
 
 Initialization creates:
 
@@ -10,11 +8,12 @@ Initialization creates:
 axiom.yaml
 ```
 
-## Configuration principles
+The local model registry lives in:
 
-- Keep configuration readable
-- Keep behaviour repeatable
-- Keep secrets outside version-controlled files
-- Document environment-specific requirements
+```text
+.axiom/
+```
 
-Use the current repository examples and CLI help for version-specific keys.
+Keep secrets outside version-controlled files. Use `axiom config show` and
+`axiom config validate` to inspect and check the current configuration. The
+exact keys are defined by the repository's current examples and CLI help.

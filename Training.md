@@ -1,28 +1,16 @@
-# Training
+# Training plans
 
-Training turns configuration into repeatable engineering plans.
+AXIOM currently plans training; it does not execute it.
 
-## Planning inputs
+```bash
+axiom train plan 7 --method auto
+axiom train plan 7 --method lora
+axiom train plan 7 --method qlora
+axiom train plan 7 --method full
+axiom ai plan --model ./models/my-model
+```
 
-A training plan can account for:
-
-- Model scale
-- Device availability
-- Precision
-- LoRA parameters
-- Batch size
-- Gradient accumulation
-- Sequence length
-- Estimated resource requirements
-
-## Resource reality
-
-Large model training can be limited by:
-
-- GPU memory
-- CPU performance
-- System RAM
-- Storage
-- Thermal limits
-
-Treat planning output as an engineering aid and validate it against the actual environment.
+Plans use detected hardware and conservative assumptions about model scale,
+precision, batch size, gradient accumulation, and sequence length. Fit and VRAM
+values are estimates, not measured speed, memory, or a promise that a later
+runtime will succeed.

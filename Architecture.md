@@ -1,34 +1,33 @@
 # Architecture
 
-AXIOM is organized around separate engineering concerns connected through the Control Center.
+AXIOM is deliberately small:
 
 ```text
-                 ┌─────────────────────────┐
-                 │   AXIOM CONTROL CENTER  │
-                 └────────────┬────────────┘
-                              │
-      ┌────────────┬──────────┼─────────┬────────────┐
-      ▼            ▼          ▼         ▼            ▼
-   Models       Datasets   Training  Evaluation   Runtime
-      │            │          │         │            │
-      └────────────┴──────────┼─────────┴────────────┘
-                              ▼
-                        Diagnostics
-                              │
-                              ▼
-                             MCP
+                 ┌──────────────────────┐
+                 │  Static landing page │
+                 └──────────┬───────────┘
+                            │ explains
+┌───────────────┐     ┌─────▼─────────────┐     ┌───────────────┐
+│ Python CLI    │────▶│ Local read-only   │────▶│ JSON routes   │
+│ inspect/plan  │     │ loopback daemon   │     │ /health, /api │
+└──────┬────────┘     └─────────┬─────────┘     └───────────────┘
+       │                         │
+       ▼                         ▼
+  local files              local machine facts
+  and metadata             and visible tools
 ```
 
-## Major repository areas
+## Repository areas
 
 ```text
-axiom/                 Python package and CLI
-src/                   Control Center frontend
-scripts/               Build and release helpers
-website/               Static AXIOM website
-tests/                 Automated tests
-docs/                  Project documentation
-.github/workflows/     CI and release automation
+axiom/                 Python package, CLI, daemon, and MCP server
+website/               Static landing page
+installers/            macOS/Linux and Windows installers
+scripts/               Release helpers
+tests/                 Python contract and behaviour tests
+e2e/                   Browser checks for the landing page
+.github/workflows/     CI, Pages, and release automation
 ```
 
-The repository is the authoritative source when modules or file locations change.
+The daemon is not an inference server, hosted backend, or browser control
+center. The repository is authoritative when a module or route changes.

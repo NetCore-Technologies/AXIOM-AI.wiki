@@ -1,24 +1,9 @@
 # Evaluation
 
-Evaluation keeps model quality visible.
+Evaluation runners are not part of the current shipped CLI. AXIOM can help
+prepare the inputs around an AI job, but it does not claim to execute a
+benchmark or publish quality results.
 
-## Workflow
-
-```text
-CONFIGURATION
-      ↓
-     RUN
-      ↓
-   RESULTS
-      ↓
-    REVIEW
-```
-
-## Goals
-
-- Make evaluation repeatable
-- Record results
-- Compare model behaviour
-- Keep quality signals visible
-
-Version-specific evaluation runners should be documented here as they stabilize.
+When an evaluation command is added, document its input contract, output
+format, seed, model provenance, and measurement method here before calling it
+available.

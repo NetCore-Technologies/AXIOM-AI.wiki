@@ -1,41 +1,46 @@
 # Troubleshooting
 
-## Website renders as plain text
+## The command is not found
 
-Check:
+Verify the install and PATH:
 
 ```bash
-ls -l website/styles.css
-grep -n "styles.css" website/index.html
+axiom version
+echo "$PATH"
 ```
 
-For a local static test:
+The macOS/Linux installer uses `~/.local/bin`. Open a new shell after adding
+that directory to PATH.
+
+## The daemon will not start
+
+Try an operating-system-selected port:
+
+```bash
+axiom daemon --host 127.0.0.1 --port 0
+```
+
+Check that the printed port is reachable and that another local process has
+not already claimed a manually selected port. Stop a foreground daemon with
+`Ctrl-C`.
+
+## The website looks unstyled
+
+For a local static check:
 
 ```bash
 python3 -m http.server 8080 --directory website
 ```
 
-The browser should request `/styles.css`.
+Confirm that `website/index.html` references `styles.css` and that the browser
+requests the same relative path.
 
-## Build failures
+## Release assets are missing
 
-Start with:
+Inspect the first failing GitHub Actions step. Check the release tag, workflow
+SHA, archive manifest, and `SHA256SUMS` before retagging anything.
 
-```bash
-git status
-git diff --check
-```
+## Reporting a problem
 
-Then run the current lint/build commands defined by the repository.
-
-## Authentication
-
-The current UI uses browser-side setup/session state. Clear development state only when appropriate.
-
-## Release failures
-
-Inspect the first failing GitHub Actions step. Repair the workflow and verify the result before retagging.
-
-## Release assets
-
-The release workflow is expected to create the Windows and Linux artifacts documented on [[Releases]].
+Include the AXIOM version, operating system, hardware, command, expected result,
+actual result, and relevant output. Remove secrets and private data.
