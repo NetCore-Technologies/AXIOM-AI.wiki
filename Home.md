@@ -8,7 +8,7 @@ machine, and gives you a useful next command.
 
 ## Current release
 
-[v0.2.0-beta.8](https://github.com/NetCore-Technologies/AXIOM-AI/releases/tag/v0.2.0-beta.8)
+[v0.3.0.b1](https://github.com/NetCore-Technologies/AXIOM-AI/releases/tag/v0.3.0-beta.1)
 
 ## Start here
 
