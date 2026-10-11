@@ -1,37 +1,7 @@
-# AXIOM
-
-[[Home]]
-
-## Getting started
-
-- [[Getting Started]]
-- [[Installation]]
-- [[CLI]]
-- [[Runtime]]
-
-## Workflows
-
-- [[Models]]
-- [[Datasets]]
-- [[Training]]
-- [[Diagnostics]]
-- [[MCP]]
-
-## Engineering
-
-- [[Architecture]]
-- [[Configuration]]
-- [[Development]]
-- [[Testing]]
-
-## Operations
-
-- [[Security]]
-- [[Troubleshooting]]
-- [[Releases]]
-- [[Roadmap]]
-- [[FAQ]]
-
-## Community
-
-- [[Contributing]]
+* [Home](Home)
+* [Getting Started](Getting-Started)
+* [Features](Features)
+* [CLI Reference](CLI-Reference)
+* [Roadmap](Roadmap)
+* [Security and Privacy](Security-and-Privacy)
+* [Releases](Releases)
