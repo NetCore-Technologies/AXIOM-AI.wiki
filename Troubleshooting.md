@@ -1,46 +1,54 @@
 # Troubleshooting
 
-## The command is not found
+Use this checklist to collect useful diagnostic information while minimizing exposure of private data.
 
-Verify the install and PATH:
+## 1. Confirm the version and environment
 
 ```bash
 axiom version
-echo "$PATH"
+python --version
+axiom --help
 ```
 
-The macOS/Linux installer uses `~/.local/bin`. Open a new shell after adding
-that directory to PATH.
+If multiple Python environments are installed, make sure the shell is invoking the `axiom` executable you intended. Confirm `~/.local/bin` is on `PATH` when using the user-scoped installer.
 
-## The daemon will not start
-
-Try an operating-system-selected port:
+## 2. Run workspace diagnostics
 
 ```bash
-axiom daemon --host 127.0.0.1 --port 0
+axiom doctor
+axiom doctor --json
+axiom status --json
 ```
 
-Check that the printed port is reachable and that another local process has
-not already claimed a manually selected port. Stop a foreground daemon with
-`Ctrl-C`.
+Review workspace selection, `axiom.yaml` parsing, filesystem permissions, free disk space, Python compatibility, and missing imports. The checks are read-only and do not repair the project automatically.
 
-## The website looks unstyled
+## 3. GUI or API errors
 
-For a local static check:
+- Start the Control Center using `axiom gui` from the intended project directory.
+- Try `axiom gui --no-open` if you need to copy the local URL yourself.
+- For a daemon issue, start it separately with `axiom daemon --host 127.0.0.1 --port 0` and inspect the printed address and logs.
+- Capture any request/correlation identifier shown by the GUI or API response.
+- Do not expose the daemon beyond loopback unless you have consciously evaluated the network/security consequences.
+
+## 4. Create a support bundle
 
 ```bash
-python3 -m http.server 8080 --directory website
+axiom support-bundle --output ./axiom-support-bundle.zip
 ```
 
-Confirm that `website/index.html` references `styles.css` and that the browser
-requests the same relative path.
+Open the ZIP before sharing it. The intended archive is limited to diagnostic/environment JSON and a static readme, but metadata minimization is not the same as a guarantee of anonymity in every context.
 
-## Release assets are missing
+## 5. Report a reproducible issue
 
-Inspect the first failing GitHub Actions step. Check the release tag, workflow
-SHA, archive manifest, and `SHA256SUMS` before retagging anything.
+Include:
 
-## Reporting a problem
+- AXIOM version and operating system;
+- Python version and installation method;
+- the exact command or Control Center path;
+- expected versus actual behavior;
+- the smallest safe reproducer;
+- sanitized diagnostic check IDs or request ID, when available.
 
-Include the AXIOM version, operating system, hardware, command, expected result,
-actual result, and relevant output. Remove secrets and private data.
+Do not include credentials, API keys, passwords, private dataset rows, proprietary model weights, unredacted logs, or a support bundle you have not inspected.
+
+File the report at [GitHub Issues](https://github.com/NetCore-Technologies/AXIOM-AI/issues). For potential security vulnerabilities, follow the repository's [Security page](https://github.com/NetCore-Technologies/AXIOM-AI/security) instead of posting sensitive technical details publicly.
